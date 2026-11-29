@@ -99,3 +99,4 @@ footer nav{display:flex;gap:20px}footer a{text-decoration:none}
 @media(max-width:900px){.pris-band .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
 
 @media(min-width:901px){.hero h1{font-size:68px}.s h2{font-size:48px}.pris .p,.pris-band .pris .p{font-size:160px}.hero p{font-size:20px}}
+@media(max-width:600px){.ch-f{flex-direction:column}.ch-f input{flex:none;width:100%}.cs{width:100%}}
