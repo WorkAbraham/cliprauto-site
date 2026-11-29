@@ -1,7 +1,7 @@
 /* Clipr Website – enkel design (29 nov 2026). Ett typsnittspar (Geist + Geist Mono), en accentfärg, ljus lugn grund. */
 @font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif.ttf) format('truetype')}
-:root{--bg:#FAF9F6;--ink:#16181B;--mut:#5C6168;--lin:#E3E0D8;--acc:#1F5B43;--acc2:#164431;--font:'Geist',system-ui,-apple-system,sans-serif;--serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--k:cubic-bezier(.23,1,.32,1)}
+:root{--bg:#FAF9F6;--ink:#0B1220;--mut:#5C6168;--lin:#E3E0D8;--acc:#1A6FD4;--acc2:#0F4FA3;--font:'Geist',system-ui,-apple-system,sans-serif;--serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--k:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -16,7 +16,7 @@ header.top .wrap{display:flex;align-items:center}
 .hero p{font-size:18px;line-height:1.5;color:var(--mut);max-width:34em;margin:0 0 36px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 32px;border-radius:8px;border:0;background:var(--acc);color:#fff;font:600 17px var(--font);text-decoration:none;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 24px rgba(0,0,0,.14);transition:background 200ms var(--k),transform 160ms var(--k)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--acc2)}footer a:hover{color:var(--ink)}}.btn:active{transform:scale(.97)}
-.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid rgba(31,91,67,.45);outline-offset:3px}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid rgba(26,111,212,.45);outline-offset:3px}
 .btn .ik{width:20px;height:20px}
 .sub,.hero .sub{font-size:14px;color:var(--mut);margin:18px 0 0}
 .s{padding:64px 0;border-top:1px solid var(--lin)}
@@ -31,7 +31,7 @@ header.top .wrap{display:flex;align-items:center}
 .cmp .hand i{position:absolute;top:50%;left:50%;width:10px;height:56px;margin:-28px 0 0 -5px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(22,24,27,.35)}.cmp .hand i svg{display:none}
 .cmp .hand svg{width:20px;height:20px}
 .cmp input{border:1px solid #7D786C;background:#fff;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;font-size:16px}
-.cmp:focus-within .hand i{outline:3px solid rgba(31,91,67,.5);outline-offset:3px}
+.cmp:focus-within .hand i{outline:3px solid rgba(26,111,212,.5);outline-offset:3px}
 .cmpn,.hero .cmpn{font-size:14px;color:var(--mut);margin:14px 0 0}
 ol.steg{list-style:none;margin:0;padding:0}
 ol.steg li{display:grid;grid-template-columns:64px 1fr;gap:8px 16px;padding:28px 0;border-top:1px solid var(--lin)}
@@ -87,7 +87,7 @@ footer nav{display:flex;gap:20px}footer a{text-decoration:none}
 .ch-f{display:flex;gap:8px;padding:12px 20px 18px}.ch-f input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:8px;border:1px solid #7D786C;background:#fff;font:400 16px var(--font);color:var(--ink)}
 .cs{height:48px;padding:0 24px;border-radius:8px;border:0;background:var(--acc);color:#fff;font:600 17px var(--font);cursor:pointer;transition:background 200ms var(--k),transform 160ms var(--k)}
 @media(hover:hover) and (pointer:fine){.cq:hover{background:#F1EFEA}.cs:hover{background:var(--acc2)}}
-.cq:focus-visible,.cs:focus-visible,.ch-f input:focus-visible{outline:3px solid rgba(31,91,67,.45);outline-offset:2px}
+.cq:focus-visible,.cs:focus-visible,.ch-f input:focus-visible{outline:3px solid rgba(26,111,212,.45);outline-offset:2px}
 @media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr);gap:36px}.cg>div:last-child{max-width:none}.chat{justify-self:stretch;max-width:none}}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}
 .sim{font:500 14px var(--font);color:var(--mut);margin:0 0 12px;max-width:520px;margin:12px 0 0 auto}.tl{color:var(--acc);font-weight:600;text-underline-offset:4px}@media(max-width:900px){.sim{margin-left:0;max-width:none}}
