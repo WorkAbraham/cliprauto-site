@@ -20,8 +20,10 @@
 
   var film = $('film') || document.createElement('video');   // guider har ingen film
   var sedd = !('IntersectionObserver' in window);   // filmen (1 MB) hämtas först när den kommer i bild
-  function kor() { if (!sedd) return; var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
-  if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.poster = film.poster || (rot + 'media/golv.jpg'); film.preload = 'auto'; kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
+  var laddad = document.readyState === 'complete';   // filmen börjar först när sidan är klar, så att den inte konkurrerar med första visningen
+  if (!laddad) addEventListener('load', function () { setTimeout(function () { laddad = true; kor(); }, 600); });
+  function kor() { if (!sedd || !laddad) return; film.preload = 'auto'; var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
+  if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.poster = film.poster || (rot + 'media/golv.jpg'); kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
   kor(); film.addEventListener('canplay', kor); document.addEventListener('visibilitychange', function () { if (!document.hidden) kor(); });
   document.querySelectorAll('[data-film]').forEach(function (b) {
     b.addEventListener('change', function () {
