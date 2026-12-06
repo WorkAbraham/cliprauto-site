@@ -82,3 +82,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-o
 .band{background:var(--band);border-bottom:1px solid var(--lin)}
 .fri{display:grid;gap:32px}.fri-foto{aspect-ratio:16/10}.fri-foto img{transition:none}.fri .grupp{margin-top:32px}
 @media(min-width:900px){.fri{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}.fri-foto{aspect-ratio:4/5;position:sticky;top:48px}}
+.btn{text-align:center;line-height:1.25}

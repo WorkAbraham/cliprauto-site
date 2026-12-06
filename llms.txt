@@ -8,3 +8,6 @@
 - [Integritet](https://cliprauto.com/integritet.html)
 - [Privacy](https://cliprauto.com/en/privacy.html)
 - [Digital medarbetare för golvläggare](https://cliprauto.com/golv/)
+- [Digital medarbetare för snickare](https://cliprauto.com/snickare/)
+- [Digital medarbetare för takläggare](https://cliprauto.com/tak/)
+- [Alla yrken](https://cliprauto.com/yrken/)
