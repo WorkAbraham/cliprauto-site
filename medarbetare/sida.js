@@ -26,8 +26,8 @@
   }, 5000);
 
   var kort = document.querySelector('.mejl iframe');
-  function matt() { var d = kort.contentDocument, b = d && d.querySelector('img'); if (b && b.getBoundingClientRect().height > 50) kort.parentNode.style.height = Math.round(b.getBoundingClientRect().bottom + 56) + 'px'; }
-  kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); }); addEventListener('resize', matt); matt();
+  function matt() { var d = kort.contentDocument; if (d && d.documentElement) { kort.style.height = '0px'; kort.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } }   // hela mejlet visas, inget kapas
+  kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); setTimeout(matt, 1200); }); addEventListener('resize', matt); matt();
 
   var f = $('kontaktform'), msg = $('kmsg'), t0 = Date.now(), paborjad = false;
   var T = sv ? { site: 'Skriv adressen till er hemsida, till exempel dittforetag.se.', email: 'Skriv en giltig e-postadress.', fel: 'Det gick inte att skicka. Det du skrivit finns kvar. Försök igen, eller mejla info@cliprauto.com.', vanta: 'Skickar' }
