@@ -18,6 +18,13 @@
     });
   });
 
+  var bilder = [].slice.call(document.querySelectorAll('#bilder img')), bi = 0;     // tre vardagsbilder: vad man kan göra i stället
+  setInterval(function () {
+    if (document.hidden) return;
+    bilder[bi].classList.remove('on'); bilder[bi].setAttribute('aria-hidden', 'true');
+    bi = (bi + 1) % bilder.length; bilder[bi].classList.add('on'); bilder[bi].removeAttribute('aria-hidden');
+  }, 5000);
+
   var kort = document.querySelector('.mejl iframe');
   function matt() { var d = kort.contentDocument, b = d && d.querySelector('img'); if (b && b.getBoundingClientRect().height > 50) kort.parentNode.style.height = Math.round(b.getBoundingClientRect().bottom + 56) + 'px'; }
   kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); }); addEventListener('resize', matt); matt();
