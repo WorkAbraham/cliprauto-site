@@ -21,7 +21,7 @@
   var film = $('film');
   var sedd = !('IntersectionObserver' in window);   // filmen (1 MB) hämtas först när den kommer i bild
   function kor() { if (!sedd) return; var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
-  if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.preload = 'auto'; kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
+  if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.poster = film.poster || (rot + 'media/golv.jpg'); film.preload = 'auto'; kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
   kor(); film.addEventListener('canplay', kor); document.addEventListener('visibilitychange', function () { if (!document.hidden) kor(); });
   document.querySelectorAll('[data-film]').forEach(function (b) {
     b.addEventListener('change', function () {
@@ -31,8 +31,11 @@
   });
 
   var bilder = [].slice.call(document.querySelectorAll('#bilder img')), bi = 0;     // tre vardagsbilder: vad man kan göra i stället
+  function hamta(i) { var im = bilder[i]; if (im && im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } }
+  setTimeout(function () { hamta(1); }, 3500);
   setInterval(function () {
     if (document.hidden) return;
+    hamta((bi + 1) % bilder.length); hamta((bi + 2) % bilder.length);
     bilder[bi].classList.remove('on'); bilder[bi].setAttribute('aria-hidden', 'true');
     bi = (bi + 1) % bilder.length; bilder[bi].classList.add('on'); bilder[bi].removeAttribute('aria-hidden');
   }, 5000);
