@@ -36,8 +36,6 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .val input:active+span{transform:scale(.97)}
 .val input:focus-visible+span{outline:3px solid var(--acc);outline-offset:3px}
 video{display:block;width:min(100%,360px);height:auto;aspect-ratio:780/1388;margin:0 auto;border-radius:20px;border:1px solid var(--lin);background:var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.12)}
-.paus{justify-self:center;min-height:48px;padding:0 24px;border-radius:8px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:600 17px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;transition:transform 160ms var(--k)}
-.paus:active{transform:scale(.97)}.paus:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .spelare{display:grid;gap:16px}
 .problem{list-style:none;margin:0;padding:0}
 .problem li{display:grid;gap:4px;padding:20px 0;border-top:1px solid var(--lin)}

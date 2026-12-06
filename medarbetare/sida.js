@@ -1,27 +1,20 @@
-// Språkval, pris för britter, filmvalet, intresseanmälan och räkning utan kakor. Ingen chatt på vår sida.
+// Språkval, filmvalet, intresseanmälan och räkning utan kakor. Ingen chatt på vår sida.
 (function () {
   var $ = function (id) { return document.getElementById(id); }, sv = document.documentElement.lang === 'sv';
   var lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = 'https://cliprauto-intresse.mottagning.workers.dev';
   var rot = document.currentScript.src.replace(/[^\/]*$/, '');
   document.querySelectorAll('[data-sprak]').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('sprak', a.dataset.sprak); } catch (e) {} }); });
-  if (!sv && /-gb$/i.test(navigator.language)) document.querySelectorAll('.pv').forEach(function (e) { e.textContent = '£57'; });
   function rakna(h) { if (lokal || navigator.webdriver) return; try { navigator.sendBeacon(API + '/api/h', JSON.stringify({ h: h, s: sv ? 'sv' : 'en' })); } catch (e) {} }
   rakna('besok');
 
-  var film = $('film'), lugn = matchMedia('(prefers-reduced-motion: reduce)').matches, syns = false;
-  var paus = $('paus'), stoppad = false;
-  var P = sv ? ['Spela filmen', 'Pausa filmen'] : ['Play the film', 'Pause the film'];
-  function kor() { var p = film.play(); if (p) p.catch(function () {}); }
-  function spela() { if (syns && !lugn && !stoppad) kor(); }
-  function vaxla() { stoppad = !film.paused; if (stoppad) film.pause(); else kor(); }
-  paus.addEventListener('click', vaxla); film.addEventListener('click', vaxla);
-  film.addEventListener('play', function () { paus.textContent = P[1]; }); film.addEventListener('pause', function () { paus.textContent = P[0]; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { syns = e[0].isIntersecting; if (syns) spela(); else film.pause(); }, { threshold: .5 }).observe(film);
+  var film = $('film');
+  function kor() { var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
+  kor(); film.addEventListener('canplay', kor); document.addEventListener('visibilitychange', function () { if (!document.hidden) kor(); });
   document.querySelectorAll('[data-film]').forEach(function (b) {
     b.addEventListener('change', function () {
       var n = b.dataset.film;
-      film.poster = rot + 'media/' + n + '.jpg'; film.src = rot + 'media/' + n + '.mp4'; spela();
+      film.poster = rot + 'media/' + n + '.jpg'; film.src = rot + 'media/' + n + '.mp4'; kor();
     });
   });
 
