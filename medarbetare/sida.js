@@ -19,12 +19,14 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.btn'); if (a) rakna('cta_click'); });
 
   var film = $('film');
-  function kor() { var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
+  var sedd = !('IntersectionObserver' in window);   // filmen (1 MB) hämtas först när den kommer i bild
+  function kor() { if (!sedd) return; var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
+  if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.preload = 'auto'; kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
   kor(); film.addEventListener('canplay', kor); document.addEventListener('visibilitychange', function () { if (!document.hidden) kor(); });
   document.querySelectorAll('[data-film]').forEach(function (b) {
     b.addEventListener('change', function () {
       var n = b.dataset.film; rakna('film_val');
-      film.poster = rot + 'media/' + n + '.jpg'; film.src = rot + 'media/' + n + '.mp4'; kor();
+      film.poster = rot + 'media/' + n + '.jpg'; film.src = rot + 'media/' + n + '.mp4'; sedd = true; kor();
     });
   });
 
