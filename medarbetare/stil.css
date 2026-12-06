@@ -53,7 +53,7 @@ video{display:block;width:min(100%,360px);height:auto;aspect-ratio:780/1388;marg
 .pris-band{background:var(--band);border-bottom:1px solid var(--lin)}
 .lede{margin:0 0 24px;color:var(--mut)}
 .fm{display:grid;gap:16px}
-.fm label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.fm label{display:grid;align-content:start;gap:6px;font-size:14px;font-weight:600}
 .fm input:not(.hp){width:100%;height:56px;padding:0 16px;border-radius:8px;border:1px solid #7D786C;background:#fff;color:var(--ink);font:400 17px 'IBM Plex Sans',system-ui,sans-serif;-webkit-appearance:none;appearance:none}
 .fm input.bad{border:2px solid var(--ink)}
 .fm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -75,4 +75,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-o
 
 .jur h1{font-size:36px;margin:0 0 20px}.jur h2{font-size:22px;margin:32px 0 8px}.jur p{margin:0 0 14px;max-width:680px;font-size:17px}.jur a{text-underline-offset:3px}
 
-.fm small{display:block;font-size:14px;line-height:1.45;color:var(--mut);margin:2px 0 6px;font-weight:400}.fm .hjalp{grid-column:1/-1;margin:0 0 4px;font-size:15px;line-height:1.5;color:var(--ink)}
+.fm small{display:block;font-size:14px;line-height:1.45;color:var(--mut);margin:0;font-weight:400}.fm .hjalp{grid-column:1/-1;margin:0 0 4px;font-size:15px;line-height:1.5;color:var(--ink)}
