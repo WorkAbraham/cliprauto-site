@@ -34,15 +34,15 @@
   function hamta(i) { var im = bilder[i]; if (im && im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } }
   setTimeout(function () { hamta(1); }, 3500);
   setInterval(function () {
-    if (document.hidden) return;
+    if (document.hidden || bilder.length < 2) return;
     hamta((bi + 1) % bilder.length); hamta((bi + 2) % bilder.length);
     bilder[bi].classList.remove('on'); bilder[bi].setAttribute('aria-hidden', 'true');
     bi = (bi + 1) % bilder.length; bilder[bi].classList.add('on'); bilder[bi].removeAttribute('aria-hidden');
   }, 5000);
 
   var kort = document.querySelector('.mejl iframe');
-  function matt() { var d = kort.contentDocument; if (d && d.documentElement) { kort.style.height = '0px'; kort.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } }   // hela mejlet visas, inget kapas
-  kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); setTimeout(matt, 1200); }); addEventListener('resize', matt); matt();
+  function matt() { if (!kort) return; var d = kort.contentDocument; if (d && d.documentElement) { kort.style.height = '0px'; kort.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } }   // hela mejlet visas, inget kapas
+  if (kort) { kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); setTimeout(matt, 1200); }); addEventListener('resize', matt); matt(); }
 
   var f = $('kontaktform'), msg = $('kmsg'), t0 = Date.now(), paborjad = false;
   var T = sv ? { site: 'Skriv adressen till er hemsida, till exempel dittforetag.se.', email: 'Skriv en giltig e-postadress.', fel: 'Det gick inte att skicka. Det du skrivit finns kvar. Försök igen, eller mejla info@cliprauto.com.', vanta: 'Skickar' }
