@@ -5,15 +5,25 @@
   var API = 'https://cliprauto-intresse.mottagning.workers.dev';
   var rot = document.currentScript.src.replace(/[^\/]*$/, '');
   document.querySelectorAll('[data-sprak]').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('sprak', a.dataset.sprak); } catch (e) {} }); });
-  function rakna(h) { if (lokal || navigator.webdriver) return; try { navigator.sendBeacon(API + '/api/h', JSON.stringify({ h: h, s: sv ? 'sv' : 'en' })); } catch (e) {} }
+  var kalla = (function () {   // grov källkategori, bara i minnet under besöket (inga kakor, ingen lagring)
+    try {
+      var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+      if (u === 'outbound' || u === 'partner') return u;
+      var r = document.referrer ? new URL(document.referrer).hostname : '';
+      if (!r) return 'direkt'; if (/(^|\.)google\./.test(r)) return 'google'; if (/(^|\.)bing\.com$/.test(r)) return 'bing';
+      return r === location.hostname ? 'direkt' : 'annan';
+    } catch (e) { return 'direkt'; }
+  })();
+  function rakna(h) { if (lokal || navigator.webdriver) return; try { navigator.sendBeacon(API + '/api/h', JSON.stringify({ h: h, s: sv ? 'sv' : 'en', k: kalla })); } catch (e) {} }
   rakna('besok');
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.btn'); if (a) rakna('cta_click'); });
 
   var film = $('film');
   function kor() { var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
   kor(); film.addEventListener('canplay', kor); document.addEventListener('visibilitychange', function () { if (!document.hidden) kor(); });
   document.querySelectorAll('[data-film]').forEach(function (b) {
     b.addEventListener('change', function () {
-      var n = b.dataset.film;
+      var n = b.dataset.film; rakna('film_val');
       film.poster = rot + 'media/' + n + '.jpg'; film.src = rot + 'media/' + n + '.mp4'; kor();
     });
   });
@@ -37,12 +47,12 @@
     e.preventDefault(); msg.textContent = '';
     var site = f.site.value.trim(), email = f.email.value.trim(), b = f.querySelector('button');
     f.site.classList.remove('bad'); f.email.classList.remove('bad');
-    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(site)) { f.site.classList.add('bad'); msg.textContent = T.site; f.site.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { f.email.classList.add('bad'); msg.textContent = T.email; f.email.focus(); return; }
+    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(site)) { rakna('form_error'); f.site.classList.add('bad'); msg.textContent = T.site; f.site.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { rakna('form_error'); f.email.classList.add('bad'); msg.textContent = T.email; f.email.focus(); return; }
     var gammal = b.textContent; b.textContent = T.vanta; b.setAttribute('aria-disabled', 'true'); b.disabled = true;
     fetch(API + '/api/intresse', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ site: site, email: email, phone: f.phone.value.trim(), lang: sv ? 'sv' : 'en', website: f.website.value, t: t0 }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(); }); })
-      .then(function () { f.hidden = true; $('tack').hidden = false; $('tack').focus(); })
+      .then(function () { f.hidden = true; rakna('tack'); $('tack').hidden = false; $('tack').focus(); })
       .catch(function () { msg.textContent = T.fel; })
       .then(function () { b.textContent = gammal; b.removeAttribute('aria-disabled'); b.disabled = false; });
   });
