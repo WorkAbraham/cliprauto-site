@@ -18,7 +18,7 @@
   rakna('besok');
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.btn'); if (a) rakna('cta_click'); });
 
-  var film = $('film');
+  var film = $('film') || document.createElement('video');   // guider har ingen film
   var sedd = !('IntersectionObserver' in window);   // filmen (1 MB) hämtas först när den kommer i bild
   function kor() { if (!sedd) return; var p = film.play(); if (p) p.catch(function () {}); }   // filmen går alltid; besökaren ska aldrig behöva starta den
   if (!sedd) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sedd = true; film.poster = film.poster || (rot + 'media/golv.jpg'); film.preload = 'auto'; kor(); o.disconnect(); } }, { rootMargin: '300px' }).observe(film);
@@ -44,7 +44,7 @@
   function matt() { if (!kort) return; var d = kort.contentDocument; if (d && d.documentElement) { kort.style.height = '0px'; kort.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } }   // hela mejlet visas, inget kapas
   if (kort) { kort.addEventListener('load', function () { matt(); setTimeout(matt, 300); setTimeout(matt, 1200); }); addEventListener('resize', matt); matt(); }
 
-  var f = $('kontaktform'), msg = $('kmsg'), t0 = Date.now(), paborjad = false;
+  var f = $('kontaktform') || document.createElement('form'), msg = $('kmsg'), t0 = Date.now(), paborjad = false;
   var T = sv ? { site: 'Skriv adressen till er hemsida, till exempel dittforetag.se.', email: 'Skriv en giltig e-postadress.', fel: 'Det gick inte att skicka. Det du skrivit finns kvar. Försök igen, eller mejla info@cliprauto.com.', vanta: 'Skickar' }
              : { site: 'Enter your website address, for example yourcompany.com.', email: 'Enter a valid email address.', fel: 'It could not be sent. What you typed is still here. Try again, or write to info@cliprauto.com.', vanta: 'Sending' };
   f.addEventListener('input', function () { if (!paborjad) { paborjad = true; rakna('paborjad'); } });
