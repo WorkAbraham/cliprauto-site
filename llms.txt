@@ -1,7 +1,9 @@
 # Clipr
 > Clipr (Wiggle Entertainment AB, Kalmar, Sweden) gives trade businesses a digital team member: it answers customers from the business's own information, finds out what they need and sends the request straight to the owner, around the clock.
 
-- [Start page (English)](https://cliprauto.com/)
-- [Startsida (svenska)](https://cliprauto.com/sv/)
-- [Contact](https://cliprauto.com/contact/)
-- [Privacy](https://cliprauto.com/privacy.html)
+- [Startsida (svenska)](https://cliprauto.com/)
+- [Start page (English)](https://cliprauto.com/en/)
+- [Kontakt](https://cliprauto.com/kontakt/)
+- [Contact](https://cliprauto.com/en/contact/)
+- [Integritet](https://cliprauto.com/integritet.html)
+- [Privacy](https://cliprauto.com/en/privacy.html)
