@@ -120,3 +120,4 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
 
 h1[tabindex="-1"]:focus{outline:none}
 body[data-sida="tack"] main{min-height:100vh}
+.diagram.dm{display:block;margin:24px 0 0;max-width:420px}@media(min-width:700px){.diagram.dm{display:none}}
