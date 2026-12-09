@@ -14,8 +14,19 @@
       return r === location.hostname ? 'direkt' : 'annan';
     } catch (e) { return 'direkt'; }
   })();
-  function rakna(h) { if (lokal || navigator.webdriver) return; try { navigator.sendBeacon(API + '/api/h', JSON.stringify({ h: h, s: sv ? 'sv' : 'en', k: kalla })); } catch (e) {} }
-  rakna('besok');
+  var sidtyp = (function () {   // grov sidtyp för räkningen (aldrig adress): start, aiseo, yrke, guide, kontakt, prova, tack
+    var p = location.pathname.replace(/^\/en\//, '/');
+    if (document.body.dataset.sida === 'tack') return 'tack';
+    if (p === '/' || p === '/index.html') return 'start';
+    if (/ai-seo/.test(p)) return 'aiseo';
+    if (/^\/(golv|snickare|tak|maleri|el|vvs|mark|kok|missade-samtal|yrken)\//.test(p)) return 'yrke';
+    if (/^\/(kontakt|contact)\//.test(p)) return 'kontakt';
+    if (/^\/prova\//.test(p)) return 'prova';
+    return 'guide';
+  })();
+  function rakna(h) { if (lokal || navigator.webdriver) return; try { navigator.sendBeacon(API + '/api/h', JSON.stringify({ h: h, s: sv ? 'sv' : 'en', k: kalla, p: sidtyp })); } catch (e) {} }
+  if (sidtyp === 'tack') { var tr = $('tack-rubrik'); if (tr) tr.focus(); }   // skärmläsare börjar vid rubriken
+  if (sidtyp !== 'tack') rakna('besok');   // bekräftelsesidan räknas inte som ett nytt besök
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.btn'); if (a) rakna('cta_click'); });
 
   var film = $('film') || document.createElement('video');   // guider har ingen film
@@ -50,16 +61,18 @@
   var T = sv ? { site: 'Skriv adressen till er hemsida, till exempel dittforetag.se.', email: 'Skriv en giltig e-postadress.', fel: 'Det gick inte att skicka. Det du skrivit finns kvar. Försök igen, eller mejla info@cliprauto.com.', vanta: 'Skickar' }
              : { site: 'Enter your website address, for example yourcompany.com.', email: 'Enter a valid email address.', fel: 'It could not be sent. What you typed is still here. Try again, or write to info@cliprauto.com.', vanta: 'Sending' };
   f.addEventListener('input', function () { if (!paborjad) { paborjad = true; rakna('paborjad'); } });
+  if (f.id === 'kontaktform' && 'IntersectionObserver' in window) { var fo = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { rakna('form_syn'); fo.disconnect(); } }, { threshold: 0.4 }); fo.observe(f); }   // formuläret kom i bild
+  function fel(falt, text) { rakna('form_error'); falt.classList.add('bad'); falt.setAttribute('aria-invalid', 'true'); falt.setAttribute('aria-describedby', ((falt.getAttribute('aria-describedby') || '') + ' kmsg').trim()); msg.textContent = text; falt.focus(); }
   f.addEventListener('submit', function (e) {
     e.preventDefault(); msg.textContent = '';
     var site = f.site.value.trim(), email = f.email.value.trim(), b = f.querySelector('button');
-    f.site.classList.remove('bad'); f.email.classList.remove('bad');
-    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(site)) { rakna('form_error'); f.site.classList.add('bad'); msg.textContent = T.site; f.site.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { rakna('form_error'); f.email.classList.add('bad'); msg.textContent = T.email; f.email.focus(); return; }
+    [f.site, f.email].forEach(function (x) { x.classList.remove('bad'); x.removeAttribute('aria-invalid'); x.setAttribute('aria-describedby', (x.getAttribute('aria-describedby') || '').replace(/\s*kmsg/, '').trim()); if (!x.getAttribute('aria-describedby')) x.removeAttribute('aria-describedby'); });
+    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(site)) { fel(f.site, T.site); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { fel(f.email, T.email); return; }
     var gammal = b.textContent; b.textContent = T.vanta; b.setAttribute('aria-disabled', 'true'); b.disabled = true;
     fetch(API + '/api/intresse', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ site: site, email: email, phone: f.phone.value.trim(), lang: sv ? 'sv' : 'en', website: f.website.value, t: t0 }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(); }); })
-      .then(function () { f.hidden = true; rakna('tack'); $('tack').hidden = false; $('tack').focus(); })
+      .then(function () { rakna('tack'); location.href = rot.replace(/medarbetare\/$/, '') + (sv ? 'tack/' : 'en/thanks/'); })   // bekräftelsesidan säger vad som händer nu
       .catch(function () { msg.textContent = T.fel; })
       .then(function () { b.textContent = gammal; b.removeAttribute('aria-disabled'); b.disabled = false; });
   });

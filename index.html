@@ -120,6 +120,9 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
  .hero2{padding:88px 0 72px}
 }
 .fliken{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+
+h1[tabindex="-1"]:focus{outline:none}
+body[data-sida="tack"] main{min-height:100vh}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="./"><img src="medarbetare/logo.svg" alt="" width="24" height="24">Clipr</a><span style="display:inline-flex;align-items:center;gap:12px"><a class="sprak" href="/prova/">Prova den</a><a class="sprak" href="kontakt/">Kontakt</a><a class="sprak" href="en/" lang="en" data-sprak="en">English</a></span></div></header>
 <main>
@@ -189,9 +192,9 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
 <p class="lede">Vi tar fram ett exempel och kontaktar dig.</p>
 <form class="fm" id="kontaktform" novalidate>
 <p class="hjalp"><b>Vad händer sedan?</b> Du får ett exempel, inget köp.</p>
-<label>Företagets hemsida<input name="site" inputmode="url" autocomplete="url" required><small>Anpassas efter adressen.</small></label>
-<label>E-post<input name="email" type="email" autocomplete="email" required></label>
-<label class="hel">Telefonnummer (valfritt)<input name="phone" type="tel" autocomplete="tel"><small>Föredrar du samtal eller SMS?</small></label>
+<label><span id="l-site">Företagets hemsida</span><input name="site" inputmode="url" autocomplete="url" required aria-required="true" aria-labelledby="l-site" aria-describedby="h-site"><small id="h-site">Anpassas efter adressen.</small></label>
+<label><span id="l-email">E-post</span><input name="email" type="email" autocomplete="email" required aria-required="true" aria-labelledby="l-email"></label>
+<label class="hel"><span id="l-phone">Telefonnummer (valfritt)</span><input name="phone" type="tel" autocomplete="tel" aria-labelledby="l-phone" aria-describedby="h-phone"><small id="h-phone">Föredrar du samtal eller SMS?</small></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn">Visa den för mitt företag</button>
 <p class="msg" id="kmsg" role="alert"></p></form>

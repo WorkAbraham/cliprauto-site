@@ -120,6 +120,9 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
  .hero2{padding:88px 0 72px}
 }
 .fliken{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+
+h1[tabindex="-1"]:focus{outline:none}
+body[data-sida="tack"] main{min-height:100vh}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="./"><img src="../medarbetare/logo.svg" alt="" width="24" height="24">Clipr</a><span style="display:inline-flex;align-items:center;gap:12px"><a class="sprak" href="contact/">Contact</a><a class="sprak" href="../" lang="sv" data-sprak="sv">Svenska</a></span></div></header>
 <main>
@@ -156,6 +159,21 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
 <li><b>Unclear requests</b><span>You get a clear request and decide yourself whether to go ahead and give a quote.</span></li>
 </ul></div></div></section>
 
+<!--aiseo-->
+<section class="s band" id="hittas"><div class="wrap">
+<h2 style="max-width:820px">First the customer has to find you. Then your digital team member takes over.</h2>
+<p class="lede" style="max-width:680px">More and more people ask Google, ChatGPT or Perplexity instead of scrolling through results. We make your website clear to both people and search services, and your digital team member takes care of the customer once they have found you.</p>
+<div class="two">
+<div class="kort"><p class="vem">1. Be found</p><h3>AI SEO for your website</h3><p>We make sure the website says clearly what you do and where.</p>
+<ul class="punkter"><li>Clear information about your services, areas and contact details</li><li>Structured information that helps search services understand the website</li><li>Answers to common customer questions right on your website</li><li>Help updating the information when the business changes</li></ul></div>
+<div class="kort"><p class="vem">2. Take care of the customer</p><h3>Your digital team member</h3><p>When the customer arrives at the website, someone is there.</p>
+<ul class="punkter"><li>Answers from the details about your business</li><li>Finds out what the job is, where and when</li><li>Emails the request straight to you</li><li>Receives visitors around the clock, even when you are up on the roof</li></ul></div>
+</div>
+<p class="ej"><b>Our goal:</b> for you to succeed. Your website should be easy to find and easy to understand, and our AI SEO machine is being built to work for your business around the clock.</p>
+<div class="rad"><a class="btn" href="#kontakt">Show it for my business</a><a class="lank" href="ai-seo-for-trade-businesses/">Read more about AI SEO</a></div>
+</div></section>
+<!--/aiseo-->
+
 <section class="s band"><div class="wrap mg">
 <div><h2>This is what lands in your inbox</h2></div>
 <figure class="mejl"><iframe src="../medarbetare/mejlexempel-en.html" title="Example of the email you receive" tabindex="-1" scrolling="no" loading="lazy"></iframe></figure>
@@ -173,9 +191,9 @@ footer{padding-bottom:112px}footer nav{display:flex;flex-wrap:wrap;column-gap:24
 <p class="lede">We put together an example and get in touch.</p>
 <form class="fm" id="kontaktform" novalidate>
 <p class="hjalp"><b>What happens next?</b> You get an example, no purchase.</p>
-<label>Company website<input name="site" inputmode="url" autocomplete="url" required><small>Tailored to the address.</small></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label class="hel">Phone number (optional)<input name="phone" type="tel" autocomplete="tel"><small>Prefer a call or text?</small></label>
+<label><span id="l-site">Company website</span><input name="site" inputmode="url" autocomplete="url" required aria-required="true" aria-labelledby="l-site" aria-describedby="h-site"><small id="h-site">Tailored to the address.</small></label>
+<label><span id="l-email">Email</span><input name="email" type="email" autocomplete="email" required aria-required="true" aria-labelledby="l-email"></label>
+<label class="hel"><span id="l-phone">Phone number (optional)</span><input name="phone" type="tel" autocomplete="tel" aria-labelledby="l-phone" aria-describedby="h-phone"><small id="h-phone">Prefer a call or text?</small></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn">Show it for my business</button>
 <p class="msg" id="kmsg" role="alert"></p></form>
