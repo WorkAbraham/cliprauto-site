@@ -2,7 +2,9 @@
 (function () {
   var API = 'https://cliprauto-intresse.mottagning.workers.dev';
   var $ = function (i) { return document.getElementById(i); }, f = $('provaform'), m = $('missform');
-  var sida = '';
+  var sida = '', sv = document.documentElement.lang === 'sv';
+  var T = sv ? { adr: 'Skriv adressen till din hemsida, till exempel dittforetag.se.', leta: T.leta, fel: T.fel, epost: T.epost }
+             : { adr: 'Enter your website address, for example yourcompany.com.', leta: 'Looking up your demo…', fel: 'It did not work right now. Try again, or write to info@cliprauto.com.', epost: 'Enter an email address.' };
   function post(vag, data) {
     return fetch(API + vag, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); return j; }); });
@@ -11,21 +13,21 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = $('pmsg'); sida = f.site.value.trim(); msg.textContent = ''; $('traff').hidden = true; m.hidden = true; $('tackp').hidden = true; f.site.classList.remove('bad');
-    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(sida)) { f.site.classList.add('bad'); msg.textContent = 'Skriv adressen till din hemsida, till exempel dittforetag.se.'; f.site.focus(); return; }
-    vanta(f, true); msg.textContent = 'Letar upp din visning…';
+    if (!/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(sida)) { f.site.classList.add('bad'); msg.textContent = T.adr; f.site.focus(); return; }
+    vanta(f, true); msg.textContent = T.leta;
     post('/api/prova', { site: sida }).then(function (j) {
       msg.textContent = '';
       if (j.url) { $('oppna').href = j.url; $('traff').hidden = false; $('traff').focus(); } else { m.hidden = false; m.email.focus(); }
-    }).catch(function () { msg.textContent = 'Det gick inte just nu. Försök igen, eller mejla info@cliprauto.com.'; })
+    }).catch(function () { msg.textContent = T.fel; })
       .then(function () { vanta(f, false); });
   });
   m.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = $('mmsg'), email = m.email.value.trim(); msg.textContent = '';
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { m.email.classList.add('bad'); msg.textContent = 'Skriv en e-postadress.'; m.email.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { m.email.classList.add('bad'); msg.textContent = T.epost; m.email.focus(); return; }
     vanta(m, true);
-    post('/api/intresse', { site: sida, email: email, phone: '', lang: 'sv', website: m.website.value }).then(function () { m.hidden = true; $('tackp').hidden = false; $('tackp').focus(); })
-      .catch(function () { msg.textContent = 'Det gick inte just nu. Försök igen, eller mejla info@cliprauto.com.'; })
+    post('/api/intresse', { site: sida, email: email, phone: '', lang: sv ? 'sv' : 'en', website: m.website.value }).then(function () { m.hidden = true; $('tackp').hidden = false; $('tackp').focus(); })
+      .catch(function () { msg.textContent = T.fel; })
       .then(function () { vanta(m, false); });
   });
 })();
