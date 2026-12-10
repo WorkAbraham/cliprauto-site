@@ -3,7 +3,7 @@
   var API = 'https://cliprauto-intresse.mottagning.workers.dev';
   var $ = function (i) { return document.getElementById(i); }, f = $('provaform'), m = $('missform');
   var sida = '', sv = document.documentElement.lang === 'sv';
-  var T = sv ? { adr: 'Skriv adressen till din hemsida, till exempel dittforetag.se.', leta: T.leta, fel: T.fel, epost: T.epost }
+  var T = sv ? { adr: 'Skriv adressen till din hemsida, till exempel dittforetag.se.', leta: 'Letar upp din visning…', fel: 'Det gick inte just nu. Försök igen, eller mejla info@cliprauto.com.', epost: 'Skriv en e-postadress.' }
              : { adr: 'Enter your website address, for example yourcompany.com.', leta: 'Looking up your demo…', fel: 'It did not work right now. Try again, or write to info@cliprauto.com.', epost: 'Enter an email address.' };
   function post(vag, data) {
     return fetch(API + vag, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })

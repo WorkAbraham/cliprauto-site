@@ -1,5 +1,5 @@
-# Clipr
-> Clipr (Wiggle Entertainment AB, Kalmar, Sweden) gives trade businesses a digital team member: it answers customers from the business's own information, finds out what they need and sends the request straight to the owner, around the clock.
+# CliprAuto
+> CliprAuto (Wiggle Entertainment AB, Kalmar, Sweden) gives trade businesses a digital team member: it answers customers from the business's own information, finds out what they need and sends the request straight to the owner, around the clock.
 
 - [Startsida (svenska)](https://cliprauto.com/)
 - [Start page (English)](https://cliprauto.com/en/)

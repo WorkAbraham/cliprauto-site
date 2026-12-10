@@ -17,6 +17,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .logo,.sprak{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600}
 .logo img{width:24px;height:24px;border-radius:6px}
 .sprak{font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+@media(max-width:359px){.top .wrap{width:calc(100% - 24px);gap:8px}.top .wrap>span{gap:4px!important}.logo{gap:6px;font-size:15px}.sprak{font-size:12.5px;padding:0 2px;white-space:nowrap}}
 .hero{padding:8px 0 56px}
 .hg{display:grid;gap:32px}
 .vem{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--acc)}
