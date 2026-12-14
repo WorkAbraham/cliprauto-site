@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Assembly videos | CliprAuto</title>
+<style>
+@font-face{font-family:Geist;font-weight:400 600;src:url(geist-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.5 Geist,system-ui,sans-serif;background:#121417;color:#ECEDEE}
+.wrap{width:min(100% - 40px,1040px);margin-inline:auto}
+header{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.09);font-weight:600}
+h1{font-size:clamp(34px,4.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-top:56px;max-width:18ch;text-wrap:balance}
+.lede{color:#B4B9BF;font-size:18px;margin-top:16px;max-width:52ch}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.film{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#181B1F}
+h2{font-size:20px;font-weight:500;margin-top:14px}
+li p{color:#B4B9BF;font-size:15px}
+footer{border-top:1px solid rgba(255,255,255,.09);margin-top:56px;padding:24px 0 48px;color:#B4B9BF;font-size:15px}
+footer a{color:#ECEDEE;display:inline-block;padding:10px 0}
+a:focus-visible,video:focus,video:focus-within{outline:2px solid #5AB4FF;outline-offset:3px}
+@media (max-width:760px){ul{grid-template-columns:1fr;gap:32px;max-width:340px;margin-inline:auto}h1{margin-top:36px}}
+</style></head><body>
+<header><div class="wrap">CliprAuto</div></header>
+<main class="wrap">
+<h1>Turn your assembly instructions into step-by-step videos</h1>
+<p class="lede">We make your existing product instructions into clear assembly videos. Watch these examples.</p>
+<ul>
+<li><video class="film" controls playsinline preload="metadata" poster="bord.jpg" src="bord.mp4" aria-label="Video: how to assemble the dining table"></video><h2>Dining table</h2><p>53 seconds</p></li>
+<li><video class="film" controls playsinline preload="metadata" poster="shed.jpg" src="shed.mp4" aria-label="Video: how to assemble the garden shed"></video><h2>Garden shed</h2><p>1 min 14 seconds</p></li>
+<li><video class="film" controls playsinline preload="metadata" poster="pergola.jpg" src="pergola.mp4" aria-label="Video: how to assemble the pergola"></video><h2>Pergola</h2><p>1 min 14 seconds</p></li>
+</ul>
+<footer><p>Questions? <a href="mailto:info@cliprauto.com">info@cliprauto.com</a></p></footer>
+</main><script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())))</script>
+</body></html>
